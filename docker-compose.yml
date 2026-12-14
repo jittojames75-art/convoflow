@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: convo_task
+      POSTGRES_USER: convo
+      POSTGRES_PASSWORD: convo
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - convo_task_data:/var/lib/postgresql/data
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U convo -d convo_task"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  convo_task_data:
