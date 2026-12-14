@@ -45,6 +45,6 @@ Tenant identity comes from the authenticated server session, never from a client
 
 ## Deploy on Render
 
-The root `render.yaml` Blueprint creates a Node web service and PostgreSQL database. In Render, create a Blueprint from this repository; Render detects the default filename automatically. The deploy command initializes the database schema and applies migrations; the web service serves both the API and built frontend from one origin.
+The root `render.yaml` Blueprint deploys the Node web service and connects it to the existing Render PostgreSQL resource named `convosis_db`. Render detects the default filename automatically. When syncing the Blueprint, adopt the existing database resource rather than creating a duplicate. The deploy command initializes the database schema and applies migrations; the web service serves both the API and built frontend from one origin.
 
-This Blueprint uses Render's free plans for previewing. Free web services can spin down when idle, and free PostgreSQL databases expire after 30 days. Upgrade the database before storing data you need to keep. This creates a new, empty hosted database; local workspace data is not transferred.
+The web service uses Render's free plan and can spin down when idle. The existing PostgreSQL plan and data are retained; if it uses Render's free plan, the database expires after 30 days. Upgrade it before storing data you need to keep. Local workspace data is not transferred.
