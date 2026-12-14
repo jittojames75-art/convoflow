@@ -45,6 +45,6 @@ Tenant identity comes from the authenticated server session, never from a client
 
 ## Deploy on Render
 
-The root `render.yml` Blueprint creates a Node web service and PostgreSQL database. In Render, create a Blueprint from this repository and set its Blueprint file path to `render.yml` (Render's default filename is `render.yaml`). The deploy command initializes the database schema and applies migrations; the web service serves both the API and built frontend from one origin.
+The root `render.yaml` Blueprint creates a Node web service and PostgreSQL database. In Render, create a Blueprint from this repository; Render detects the default filename automatically. The deploy command initializes the database schema and applies migrations; the web service serves both the API and built frontend from one origin.
 
 This Blueprint uses Render's free plans for previewing. Free web services can spin down when idle, and free PostgreSQL databases expire after 30 days. Upgrade the database before storing data you need to keep. This creates a new, empty hosted database; local workspace data is not transferred.
