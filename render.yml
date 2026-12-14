@@ -19,5 +19,5 @@ services:
 databases:
   - name: convoflow-db
     plan: free
-    databaseName: convoflow
+    databaseName: convo_db
     user: convoflow
