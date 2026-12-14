@@ -17,4 +17,7 @@ services:
           property: connectionString
 
 databases:
-  - name: convosis_db
+  - name: convo_db
+    plan: free
+    databaseName: convo_db
+    user: convoflow
