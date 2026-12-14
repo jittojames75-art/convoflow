@@ -13,11 +13,11 @@ services:
         generateValue: true
       - key: DATABASE_URL
         fromDatabase:
-          name: convoflow-db
+          name: convo_db
           property: connectionString
 
 databases:
-  - name: convoflow-db
+  - name: convo_db
     plan: free
     databaseName: convo_db
     user: convoflow
